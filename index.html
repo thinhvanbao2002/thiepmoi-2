@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Cưới Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      .font-serif {
+        font-family: "Playfair Display", serif;
+      }
+
+      .font-decorative {
+        font-family: "Great Vibes", cursive;
+      }
+
+      .font-sans {
+        font-family: "Lora", serif;
+      }
+
+      .floating-icon {
+        position: fixed;
+        opacity: 0.15;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @keyframes float1 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(30px, -40px) rotate(10deg);
+        }
+        66% {
+          transform: translate(-20px, -60px) rotate(-10deg);
+        }
+      }
+
+      @keyframes float2 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(-40px, -50px) rotate(-15deg);
+        }
+        66% {
+          transform: translate(20px, -70px) rotate(15deg);
+        }
+      }
+
+      @keyframes float3 {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(25px, -45px) rotate(12deg);
+        }
+        66% {
+          transform: translate(-30px, -55px) rotate(-12deg);
+        }
+      }
+
+      .float-1 {
+        animation: float1 20s infinite ease-in-out;
+      }
+      .float-2 {
+        animation: float2 25s infinite ease-in-out;
+      }
+      .float-3 {
+        animation: float3 22s infinite ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 1s ease-out forwards;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .calendar-day {
+        transition: all 0.3s ease;
+      }
+
+      .calendar-day.highlighted {
+        background: linear-gradient(135deg, #f4e4c1 0%, #e8d5b5 100%);
+        border-radius: 50%;
+        font-weight: 600;
+        transform: scale(1.1);
+      }
+
+      .photo-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .photo-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar-track {
+        background: rgba(244, 228, 193, 0.3);
+        border-radius: 10px;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar-thumb {
+        background: linear-gradient(90deg, #d4af37, #f4e4c1);
+        border-radius: 10px;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #d4af37;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body
+    class="h-full w-full overflow-auto"
+    style="background: linear-gradient(180deg, #fffbf5 0%, #fff9f0 100%)"
+  >
+    <!-- Floating decorative icons -->
+    <div
+      class="floating-icon float-1"
+      style="top: 10%; left: 10%; font-size: 24px"
+    >
+      🌹
+    </div>
+    <div
+      class="floating-icon float-2"
+      style="top: 30%; right: 15%; font-size: 20px"
+    >
+      💍
+    </div>
+    <div
+      class="floating-icon float-3"
+      style="top: 50%; left: 8%; font-size: 22px"
+    >
+      💛
+    </div>
+    <div
+      class="floating-icon float-1"
+      style="top: 70%; right: 12%; font-size: 26px"
+    >
+      🌹
+    </div>
+    <div
+      class="floating-icon float-2"
+      style="top: 85%; left: 20%; font-size: 18px"
+    >
+      💕
+    </div>
+    <div
+      class="floating-icon float-3"
+      style="top: 15%; right: 25%; font-size: 20px"
+    >
+      💛
+    </div>
+    <div class="w-full min-h-full">
+      <!-- Hero Image - Full Width -->
+      <div class="relative w-full h-screen md:h-[600px] overflow-hidden">
+        <img
+          src="photos/img5.jpg"
+          alt="Ảnh cưới"
+          class="w-full h-full object-cover md:hidden"
+        />
+        <img
+          src="photos/img8.jpg"
+          alt="Ảnh cưới"
+          class="w-full h-full object-cover hidden md:block"
+        />
+        <!-- Save the Date - Mobile (Top Center, Horizontal) -->
+        <div
+          class="absolute top-0 left-1/2 transform -translate-x-1/2 md:hidden mt-6"
+        >
+          <p
+            class="font-decorative text-3xl"
+            style="color: #8b7355; font-weight: 400"
+          >
+            Save the Date
+          </p>
+        </div>
+        <!-- Save the Date - Desktop (Right Center, Vertical) -->
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 hidden md:block mr-8"
+        >
+          <p
+            class="font-decorative text-4xl"
+            style="
+              color: #8b7355;
+              font-weight: 400;
+              writing-mode: vertical-rl;
+              text-orientation: upright;
+            "
+          >
+            Save the Date
+          </p>
+        </div>
+      </div>
+      <!-- Hero Section -->
+      <section class="relative px-6 py-8 md:py-2 text-center fade-in">
+        <div class="max-w-4xl mx-auto">
+          <div class="mb-8 mt-24">
+            <p
+              id="bride-groom-names"
+              class="font-decorative text-3xl md:text-6xl mb-2"
+              style="color: #8b7355; font-weight: 400"
+            >
+              <span id="bride-name-display">Mạnh Minh</span>
+              <span style="color: #d4af37">💛</span>
+              <span id="groom-name-display">Hà Linh</span>
+            </p>
+          </div>
+          <p
+            id="invitation-text-display"
+            class="font-sans text-2 md:text-4xl mb-6"
+            style="color: #6b5d52; font-weight: 300; letter-spacing: 0.03em"
+          >
+            Trân trọng kính mời
+          </p>
+        </div>
+      </section>
+      <!-- Ceremony Information -->
+      <section class="px-6 py-12 fade-in">
+        <div
+          class="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 md:p-12"
+          style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+        >
+          <div class="text-center mb-8">
+            <h2
+              class="font-serif text-4xl mb-4"
+              style="color: #d4af37; font-weight: 400"
+            >
+              LỄ VU QUY
+            </h2>
+            <div
+              class="w-20 h-1 mx-auto rounded"
+              style="
+                background: linear-gradient(90deg, #f4e4c1, #d4af37, #f4e4c1);
+              "
+            ></div>
+          </div>
+          <div class="text-center mb-8">
+            <p
+              class="font-sans text-sm uppercase tracking-wider mb-2"
+              style="color: #a89080"
+            >
+              Được tổ chức vào lúc
+            </p>
+            <p
+              id="ceremony-time-display"
+              class="font-serif text-3xl mb-4"
+              style="color: #8b7355; font-weight: 600"
+            >
+              09 GIỜ 30
+            </p>
+            <p
+              id="ceremony-date-display"
+              class="font-serif text-5xl mb-2"
+              style="color: #d4af37; font-weight: 300; letter-spacing: 0.1em"
+            >
+              21 . 12 . 2025
+            </p>
+            <p
+              id="ceremony-lunar-display"
+              class="font-sans text-sm"
+              style="color: #a89080"
+            >
+              (Tức ngày 02 tháng 11 năm Ất Tỵ)
+            </p>
+          </div>
+          <div
+            class="bg-gradient-to-r from-transparent via-gray-100 to-transparent h-px my-8"
+          ></div>
+          <div class="text-center mb-8">
+            <p
+              class="font-sans text-base leading-relaxed mb-6"
+              style="color: #6b5d52"
+            >
+              Tới dự bữa cơm thân mật chung vui<br />
+              mừng hạnh phúc cùng gia đình chúng tôi
+            </p>
+            <div class="mb-4">
+              <p
+                class="font-sans text-sm uppercase tracking-wider mb-2"
+                style="color: #a89080"
+              >
+                Thời gian đãi tiệc
+              </p>
+              <p class="font-serif text-2xl" style="color: #8b7355">
+                <span id="reception-time-display">10 GIỜ 30</span> – Chủ nhật
+                <span id="ceremony-date-display-2">21 . 12 . 2025</span>
+              </p>
+              <p
+                id="ceremony-lunar-display-2"
+                class="font-sans text-sm mt-1"
+                style="color: #a89080"
+              >
+                (Tức ngày 02 tháng 11 năm Ất Tỵ)
+              </p>
+            </div>
+          </div>
+          <div
+            class="bg-gradient-to-r from-transparent via-gray-100 to-transparent h-px my-8"
+          ></div>
+          <div class="text-center">
+            <p
+              class="font-sans text-sm uppercase tracking-wider mb-3"
+              style="color: #a89080"
+            >
+              📍 Địa điểm
+            </p>
+            <p
+              class="font-sans text-base font-medium mb-2"
+              style="color: #8b7355"
+            >
+              Tại tư gia nhà gái
+            </p>
+            <p
+              id="ceremony-location-display"
+              class="font-sans text-base"
+              style="color: #6b5d52"
+            >
+              Trường Tiểu Học Pù Nhi – Tỉnh Thanh Hóa
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Family Information -->
+      <section class="px-6 py-12 fade-in">
+        <div class="max-w-5xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Bride's Family -->
+            <div
+              class="bg-white rounded-3xl shadow-lg p-8"
+              style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+            >
+              <div class="text-center mb-6">
+                <span class="inline-block text-4xl mb-3">👰</span>
+                <h3
+                  class="font-serif text-3xl"
+                  style="color: #d4af37; font-weight: 400"
+                >
+                  Nhà Gái
+                </h3>
+              </div>
+              <div class="space-y-3">
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #fff9f0 0%,
+                      #fffbf5 100%
+                    );
+                  "
+                >
+                  <span class="font-sans text-sm" style="color: #a89080"
+                    >Bố:</span
+                  >
+                  <span
+                    id="bride-father-display"
+                    class="font-sans font-medium"
+                    style="color: #6b5d52"
+                    >Đinh Văn Đang</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #fff9f0 0%,
+                      #fffbf5 100%
+                    );
+                  "
+                >
+                  <span class="font-sans text-sm" style="color: #a89080"
+                    >Mẹ:</span
+                  >
+                  <span
+                    id="bride-mother-display"
+                    class="font-sans font-medium"
+                    style="color: #6b5d52"
+                    >Hà Thị Hạnh</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #f4e4c1 0%,
+                      #e8d5b5 100%
+                    );
+                  "
+                >
+                  <span
+                    class="font-sans text-sm font-medium"
+                    style="color: #8b7355"
+                    >Cô dâu:</span
+                  >
+                  <span
+                    id="bride-name-family"
+                    class="font-serif text-lg font-medium"
+                    style="color: #d4af37"
+                    >Hà Linh</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- Groom's Family -->
+            <div
+              class="bg-white rounded-3xl shadow-lg p-8"
+              style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+            >
+              <div class="text-center mb-6">
+                <span class="inline-block text-4xl mb-3">🤵</span>
+                <h3
+                  class="font-serif text-3xl"
+                  style="color: #d4af37; font-weight: 400"
+                >
+                  Nhà Trai
+                </h3>
+              </div>
+              <div class="space-y-3">
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #fff9f0 0%,
+                      #fffbf5 100%
+                    );
+                  "
+                >
+                  <span class="font-sans text-sm" style="color: #a89080"
+                    >Bố:</span
+                  >
+                  <span
+                    id="groom-father-display"
+                    class="font-sans font-medium"
+                    style="color: #6b5d52"
+                    >Đỗ Mạnh Tuấn</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #fff9f0 0%,
+                      #fffbf5 100%
+                    );
+                  "
+                >
+                  <span class="font-sans text-sm" style="color: #a89080"
+                    >Mẹ:</span
+                  >
+                  <span
+                    id="groom-mother-display"
+                    class="font-sans font-medium"
+                    style="color: #6b5d52"
+                    >Nguyễn Thị Thanh Vân</span
+                  >
+                </div>
+                <div
+                  class="flex items-center justify-between p-3 rounded-lg"
+                  style="
+                    background: linear-gradient(
+                      135deg,
+                      #f4e4c1 0%,
+                      #e8d5b5 100%
+                    );
+                  "
+                >
+                  <span
+                    class="font-sans text-sm font-medium"
+                    style="color: #8b7355"
+                    >Chú rể:</span
+                  >
+                  <span
+                    id="groom-name-family"
+                    class="font-serif text-lg font-medium"
+                    style="color: #d4af37"
+                    >Mạnh Minh</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Wedding Ceremony -->
+      <section class="px-6 py-12 fade-in">
+        <div
+          class="max-w-3xl mx-auto bg-white rounded-3xl shadow-lg p-8 md:p-12"
+          style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+        >
+          <div class="text-center mb-8">
+            <span class="inline-block text-4xl mb-4">💍</span>
+            <h2
+              class="font-serif text-4xl mb-4"
+              style="color: #d4af37; font-weight: 400"
+            >
+              LỄ THÀNH HÔN
+            </h2>
+            <div
+              class="w-20 h-1 mx-auto rounded"
+              style="
+                background: linear-gradient(90deg, #f4e4c1, #d4af37, #f4e4c1);
+              "
+            ></div>
+          </div>
+          <div class="text-center mb-8">
+            <p
+              class="font-sans text-sm uppercase tracking-wider mb-2"
+              style="color: #a89080"
+            >
+              Được tổ chức vào lúc
+            </p>
+            <p
+              id="wedding-time-display"
+              class="font-serif text-3xl mb-4"
+              style="color: #8b7355; font-weight: 600"
+            >
+              09 GIỜ 00
+            </p>
+            <p
+              id="wedding-date-display"
+              class="font-serif text-5xl mb-2"
+              style="color: #d4af37; font-weight: 300; letter-spacing: 0.1em"
+            >
+              27 . 12 . 2025
+            </p>
+            <p
+              id="wedding-lunar-display"
+              class="font-sans text-sm"
+              style="color: #a89080"
+            >
+              (Tức ngày 08 tháng 11 năm Ất Tỵ)
+            </p>
+          </div>
+          <div
+            class="bg-gradient-to-r from-transparent via-gray-100 to-transparent h-px my-8"
+          ></div>
+          <div class="text-center">
+            <p
+              class="font-sans text-sm uppercase tracking-wider mb-3"
+              style="color: #a89080"
+            >
+              📍 Địa điểm
+            </p>
+            <p
+              class="font-sans text-base font-medium mb-2"
+              style="color: #8b7355"
+            >
+              Tại tư gia nhà trai
+            </p>
+            <p
+              id="wedding-location-display"
+              class="font-sans text-base"
+              style="color: #6b5d52"
+            >
+              Thôn 4 – Xã Hồi Xuân – Tỉnh Thanh Hóa
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Save The Date Calendar -->
+      <section class="px-6 py-12 fade-in">
+        <div
+          class="max-w-2xl mx-auto bg-white rounded-3xl shadow-lg p-8 md:p-12"
+          style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+        >
+          <div class="text-center mb-8">
+            <h2
+              class="font-serif text-4xl mb-2"
+              style="color: #d4af37; font-weight: 400"
+            >
+              Save the Date
+            </h2>
+            <p class="font-sans text-lg" style="color: #8b7355">
+              Tháng 12 – 2025
+            </p>
+          </div>
+          <div class="grid grid-cols-7 gap-2 md:gap-4">
+            <!-- Days of week -->
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              CN
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T2
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T3
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T4
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T5
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T6
+            </div>
+            <div
+              class="text-center font-sans text-xs md:text-sm font-medium p-2"
+              style="color: #a89080"
+            >
+              T7
+            </div>
+            <!-- Calendar days -->
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              1
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              2
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              3
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              4
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              5
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              6
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              7
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              8
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              9
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              10
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              11
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              12
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              13
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              14
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              15
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              16
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              17
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              18
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              19
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              20
+            </div>
+            <div
+              class="calendar-day highlighted text-center font-sans p-2 md:p-3"
+              style="color: #8b7355"
+            >
+              21
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              22
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              23
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              24
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              25
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              26
+            </div>
+            <div
+              class="calendar-day highlighted text-center font-sans p-2 md:p-3"
+              style="color: #8b7355"
+            >
+              27
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              28
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              29
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              30
+            </div>
+            <div
+              class="calendar-day text-center font-sans p-2 md:p-3"
+              style="color: #6b5d52"
+            >
+              31
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Photo Gallery with Horizontal Scroll -->
+      <section class="py-12 fade-in">
+        <div class="max-w-full mx-auto">
+          <div class="text-center mb-8 px-6">
+            <h2
+              class="font-serif text-4xl mb-4"
+              style="color: #d4af37; font-weight: 400"
+            >
+              Khoảnh Khắc Hạnh Phúc
+            </h2>
+            <div
+              class="w-20 h-1 mx-auto rounded"
+              style="
+                background: linear-gradient(90deg, #f4e4c1, #d4af37, #f4e4c1);
+              "
+            ></div>
+          </div>
+          <div
+            class="overflow-x-auto pb-6 hide-scrollbar"
+            style="scroll-behavior: smooth; -webkit-overflow-scrolling: touch"
+          >
+            <div class="flex gap-4 md:gap-6 px-6" style="width: max-content">
+              <!-- Photo 1 -->
+              <div
+                class="photo-card bg-white rounded-3xl overflow-hidden shadow-lg"
+                style="width: 250px; height: 350px; flex-shrink: 0"
+              >
+                <img
+                  src="photos/im1.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 2 -->
+              <div
+                class="photo-card bg-white overflow-hidden shadow-lg"
+                style="
+                  width: 250px;
+                  height: 350px;
+                  flex-shrink: 0;
+                  border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+                "
+              >
+                <img
+                  src="photos/img2.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 3 -->
+              <div
+                class="photo-card bg-white rounded-3xl overflow-hidden shadow-lg"
+                style="width: 250px; height: 350px; flex-shrink: 0"
+              >
+                <img
+                  src="photos/img3.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 4 -->
+              <div
+                class="photo-card bg-white rounded-3xl overflow-hidden shadow-lg"
+                style="width: 250px; height: 350px; flex-shrink: 0"
+              >
+                <img
+                  src="photos/img4.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 5 -->
+              <div
+                class="photo-card bg-white overflow-hidden shadow-lg"
+                style="
+                  width: 250px;
+                  height: 350px;
+                  flex-shrink: 0;
+                  border-radius: 60% 40% 40% 60% / 40% 60% 40% 60%;
+                "
+              >
+                <img
+                  src="photos/img5.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 6 -->
+              <div
+                class="photo-card bg-white rounded-3xl overflow-hidden shadow-lg"
+                style="width: 250px; height: 350px; flex-shrink: 0"
+              >
+                <img
+                  src="photos/img6.jpg"
+                  alt="Khoảnh khắc hạnh phúc"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Photo 7 -->
+            </div>
+          </div>
+          <div class="text-center mt-4 px-6">
+            <p class="font-sans text-sm" style="color: #a89080">
+              ← Vuốt để xem thêm ảnh →
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Wishes & Gift Section -->
+      <section class="px-6 py-12 fade-in">
+        <div class="max-w-4xl mx-auto">
+          <div
+            class="bg-white rounded-3xl shadow-lg p-8 md:p-12"
+            style="box-shadow: 0 10px 40px rgba(212, 175, 55, 0.1)"
+          >
+            <div class="text-center mb-8">
+              <h2
+                class="font-serif text-4xl mb-4"
+                style="color: #d4af37; font-weight: 400"
+              >
+                Gửi Lời Chúc
+              </h2>
+              <div
+                class="w-20 h-1 mx-auto rounded mb-6"
+                style="
+                  background: linear-gradient(90deg, #f4e4c1, #d4af37, #f4e4c1);
+                "
+              ></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Wishes Form -->
+              <div>
+                <form id="wishes-form" class="space-y-4">
+                  <div>
+                    <label
+                      for="wish-name"
+                      class="block font-sans text-sm mb-2"
+                      style="color: #8b7355"
+                      >Tên của bạn</label
+                    >
+                    <input
+                      type="text"
+                      id="wish-name"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border-2 font-sans outline-none transition"
+                      style="border-color: #f4e4c1; color: #6b5d52"
+                      placeholder="Nhập tên của bạn"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="wish-message"
+                      class="block font-sans text-sm mb-2"
+                      style="color: #8b7355"
+                      >Lời chúc</label
+                    >
+                    <textarea
+                      id="wish-message"
+                      required
+                      rows="4"
+                      class="w-full px-4 py-3 rounded-xl border-2 font-sans outline-none transition resize-none"
+                      style="border-color: #f4e4c1; color: #6b5d52"
+                      placeholder="Gửi lời chúc đến cô dâu chú rể..."
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    id="submit-wish-btn"
+                    class="w-full py-3 rounded-xl font-sans font-medium transition"
+                    style="
+                      background: linear-gradient(
+                        135deg,
+                        #d4af37 0%,
+                        #f4e4c1 100%
+                      );
+                      color: white;
+                    "
+                  >
+                    <span id="submit-text">Gửi lời chúc</span>
+                    <span id="loading-text" class="hidden">Đang gửi...</span>
+                  </button>
+                  <div
+                    id="success-message"
+                    class="hidden text-center font-sans text-sm p-3 rounded-lg"
+                    style="background: #e8f5e9; color: #2e7d32"
+                  >
+                    ✓ Cảm ơn bạn đã gửi lời chúc!
+                  </div>
+                  <div
+                    id="error-message"
+                    class="hidden text-center font-sans text-sm p-3 rounded-lg"
+                    style="background: #ffebee; color: #c62828"
+                  >
+                    Đã đạt giới hạn 999 lời chúc. Cảm ơn sự quan tâm của bạn!
+                  </div>
+                </form>
+              </div>
+              <!-- QR Code -->
+              <div class="flex flex-col items-center justify-center">
+                <div
+                  class="bg-white p-6 rounded-2xl shadow-md mb-4"
+                  style="border: 2px solid #f4e4c1"
+                >
+                  <a
+                    href="https://qr.sepay.vn/img?acc=3523205140838&bank=Agribank"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div
+                      class="w-48 h-48 flex items-center justify-center rounded-xl overflow-hidden"
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #fff9f0 0%,
+                          #f4e4c1 100%
+                        );
+                      "
+                    >
+                      <img
+                        src="https://qr.sepay.vn/img?acc=3523205140838&bank=Agribank"
+                        alt="QR Mừng cưới online"
+                        class="w-40 h-40 object-contain"
+                      />
+                    </div>
+                  </a>
+                </div>
+
+                <p class="font-sans text-sm text-center" style="color: #8b7355">
+                  Hộp mừng cưới
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <p
+                id="wishes-note-display"
+                class="font-sans text-sm italic leading-relaxed"
+                style="color: #a89080"
+              >
+                Sự hiện diện và lời chúc của Quý vị là niềm vinh hạnh cho gia
+                đình chúng tôi
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Footer -->
+      <footer class="px-6 py-8 text-center">
+        <p class="font-serif text-2xl mb-2" style="color: #d4af37">💛</p>
+        <p class="font-sans text-sm" style="color: #a89080">
+          Cảm ơn bạn đã đến chung vui cùng chúng tôi
+        </p>
+      </footer>
+    </div>
+    <script>
+      const defaultConfig = {
+        hero_title: "LỄ VU QUY",
+        bride_name: "Hà Linh",
+        groom_name: "Mạnh Minh",
+        invitation_text: "Trân trọng kính mời",
+        ceremony_time: "09 GIỜ 30",
+        ceremony_date: "21 . 12 . 2025",
+        ceremony_lunar: "Tức ngày 02 tháng 11 năm Ất Tỵ",
+        reception_time: "10 GIỜ 30",
+        ceremony_location: "Trường Tiểu Học Pù Nhi – Tỉnh Thanh Hóa",
+        bride_father: "Đinh Văn Đang",
+        bride_mother: "Hà Thị Hạnh",
+        groom_father: "Đỗ Mạnh Tuấn",
+        groom_mother: "Nguyễn Thị Thanh Vân",
+        wedding_time: "09 GIỜ 00",
+        wedding_date: "27 . 12 . 2025",
+        wedding_lunar: "Tức ngày 08 tháng 11 năm Ất Tỵ",
+        wedding_location: "Thôn 4 – Xã Hồi Xuân – Tỉnh Thanh Hóa",
+        wishes_note:
+          "Sự hiện diện và lời chúc của Quý vị là niềm vinh hạnh cho gia đình chúng tôi",
+      };
+
+      let currentRecordCount = 0;
+
+      const dataHandler = {
+        onDataChanged(data) {
+          currentRecordCount = data.length;
+        },
+      };
+
+      async function onConfigChange(config) {
+        document.getElementById("hero-title").textContent =
+          config.hero_title || defaultConfig.hero_title;
+        document.getElementById("bride-name-display").textContent =
+          config.bride_name || defaultConfig.bride_name;
+        document.getElementById("groom-name-display").textContent =
+          config.groom_name || defaultConfig.groom_name;
+        document.getElementById("bride-name-family").textContent =
+          config.bride_name || defaultConfig.bride_name;
+        document.getElementById("groom-name-family").textContent =
+          config.groom_name || defaultConfig.groom_name;
+        document.getElementById("invitation-text-display").textContent =
+          config.invitation_text || defaultConfig.invitation_text;
+
+        document.getElementById("ceremony-time-display").textContent =
+          config.ceremony_time || defaultConfig.ceremony_time;
+        document.getElementById("ceremony-date-display").textContent =
+          config.ceremony_date || defaultConfig.ceremony_date;
+        document.getElementById("ceremony-date-display-2").textContent =
+          config.ceremony_date || defaultConfig.ceremony_date;
+        document.getElementById("ceremony-lunar-display").textContent =
+          config.ceremony_lunar || defaultConfig.ceremony_lunar;
+        document.getElementById("ceremony-lunar-display-2").textContent =
+          config.ceremony_lunar || defaultConfig.ceremony_lunar;
+        document.getElementById("reception-time-display").textContent =
+          config.reception_time || defaultConfig.reception_time;
+        document.getElementById("ceremony-location-display").textContent =
+          config.ceremony_location || defaultConfig.ceremony_location;
+
+        document.getElementById("bride-father-display").textContent =
+          config.bride_father || defaultConfig.bride_father;
+        document.getElementById("bride-mother-display").textContent =
+          config.bride_mother || defaultConfig.bride_mother;
+        document.getElementById("groom-father-display").textContent =
+          config.groom_father || defaultConfig.groom_father;
+        document.getElementById("groom-mother-display").textContent =
+          config.groom_mother || defaultConfig.groom_mother;
+
+        document.getElementById("wedding-time-display").textContent =
+          config.wedding_time || defaultConfig.wedding_time;
+        document.getElementById("wedding-date-display").textContent =
+          config.wedding_date || defaultConfig.wedding_date;
+        document.getElementById("wedding-lunar-display").textContent =
+          config.wedding_lunar || defaultConfig.wedding_lunar;
+        document.getElementById("wedding-location-display").textContent =
+          config.wedding_location || defaultConfig.wedding_location;
+
+        document.getElementById("wishes-note-display").textContent =
+          config.wishes_note || defaultConfig.wishes_note;
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ["hero_title", config.hero_title || defaultConfig.hero_title],
+              ["bride_name", config.bride_name || defaultConfig.bride_name],
+              ["groom_name", config.groom_name || defaultConfig.groom_name],
+              [
+                "invitation_text",
+                config.invitation_text || defaultConfig.invitation_text,
+              ],
+              [
+                "ceremony_time",
+                config.ceremony_time || defaultConfig.ceremony_time,
+              ],
+              [
+                "ceremony_date",
+                config.ceremony_date || defaultConfig.ceremony_date,
+              ],
+              [
+                "ceremony_lunar",
+                config.ceremony_lunar || defaultConfig.ceremony_lunar,
+              ],
+              [
+                "reception_time",
+                config.reception_time || defaultConfig.reception_time,
+              ],
+              [
+                "ceremony_location",
+                config.ceremony_location || defaultConfig.ceremony_location,
+              ],
+              [
+                "bride_father",
+                config.bride_father || defaultConfig.bride_father,
+              ],
+              [
+                "bride_mother",
+                config.bride_mother || defaultConfig.bride_mother,
+              ],
+              [
+                "groom_father",
+                config.groom_father || defaultConfig.groom_father,
+              ],
+              [
+                "groom_mother",
+                config.groom_mother || defaultConfig.groom_mother,
+              ],
+              [
+                "wedding_time",
+                config.wedding_time || defaultConfig.wedding_time,
+              ],
+              [
+                "wedding_date",
+                config.wedding_date || defaultConfig.wedding_date,
+              ],
+              [
+                "wedding_lunar",
+                config.wedding_lunar || defaultConfig.wedding_lunar,
+              ],
+              [
+                "wedding_location",
+                config.wedding_location || defaultConfig.wedding_location,
+              ],
+              ["wishes_note", config.wishes_note || defaultConfig.wishes_note],
+            ]),
+        });
+      }
+
+      if (window.dataSdk) {
+        window.dataSdk.init(dataHandler).then((result) => {
+          if (!result.isOk) {
+            console.error("Failed to initialize data SDK");
+          }
+        });
+      }
+
+      document
+        .getElementById("wishes-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          if (currentRecordCount >= 999) {
+            document.getElementById("error-message").classList.remove("hidden");
+            document.getElementById("success-message").classList.add("hidden");
+            return;
+          }
+
+          const submitBtn = document.getElementById("submit-wish-btn");
+          const submitText = document.getElementById("submit-text");
+          const loadingText = document.getElementById("loading-text");
+
+          submitBtn.disabled = true;
+          submitText.classList.add("hidden");
+          loadingText.classList.remove("hidden");
+
+          const name = document.getElementById("wish-name").value;
+          const message = document.getElementById("wish-message").value;
+
+          if (window.dataSdk) {
+            const result = await window.dataSdk.create({
+              guest_name: name,
+              message: message,
+              timestamp: new Date().toISOString(),
+            });
+
+            submitBtn.disabled = false;
+            submitText.classList.remove("hidden");
+            loadingText.classList.add("hidden");
+
+            if (result.isOk) {
+              document
+                .getElementById("success-message")
+                .classList.remove("hidden");
+              document.getElementById("error-message").classList.add("hidden");
+              document.getElementById("wishes-form").reset();
+
+              setTimeout(() => {
+                document
+                  .getElementById("success-message")
+                  .classList.add("hidden");
+              }, 3000);
+            } else {
+              document
+                .getElementById("error-message")
+                .classList.remove("hidden");
+              document
+                .getElementById("success-message")
+                .classList.add("hidden");
+            }
+          }
+        });
+
+      onConfigChange(
+        window.elementSdk ? window.elementSdk.config : defaultConfig
+      );
+    </script>
+    <audio id="bgm" loop>
+      <source
+        src="mp3/beautiful-in-white-official-video.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <script>
+      document.addEventListener("click", function playMusic() {
+        const audio = document.getElementById("bgm");
+        audio.play();
+        document.removeEventListener("click", playMusic);
+      });
+    </script>
+  </body>
+</html>
